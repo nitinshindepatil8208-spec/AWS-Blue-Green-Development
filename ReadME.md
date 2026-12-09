@@ -111,21 +111,21 @@ After switching traffic:
 
 ## 📸 Project Screenshots
 
-Screenshots are available in the [`screenshots/`](screenshots/) directory.
+Screenshots are available in the [`screenshot/`](screenshot/) directory.
 
 ### EC2 Instances
 
-![EC2 Instances](screenshots/ec2-instances.png.png)
+![EC2 Instances](screenshot/ec2-instances.png.png)
 
 ### Application Load Balancer
 
-![Application Load Balancer](screenshots/load-balancer.png.png)
+![Application Load Balancer](screenshot/load-balancer.png.png)
 
 ### Target Groups
 
-![Target Groups](screenshots/target-group.png.png)
+![Target Groups](screenshot/target-group.png.png)
 
-> Make sure the screenshot filenames match the actual files in the `screenshots/` directory. Update these paths if your filenames are different.
+> Make sure the screenshot filenames match the actual files in the `screenshot/` directory. Update these paths if your filenames are different.
 
 ## 🔐 Security Considerations
 
@@ -157,12 +157,12 @@ Through this project, I gained practical exposure to:
 
 ## 👨‍💻 Author
 
-**Vedant Chavan**
+**Nitin Shinde**
 
 Computer Engineering Graduate | Aspiring DevOps & Cloud Engineer
 
-* GitHub: [vedantchavan2728-cell](https://github.com/vedantchavan2728-cell)
-* LinkedIn: [Connect on LinkedIn](https://www.linkedin.com/in/vedant-chavan28/?isSelfProfile=true)
+* GitHub: [nitinshindepatil8208-spec](https://github.com/nitinshindepatil8208-spec)
+* LinkedIn: [Connect on LinkedIn](www.linkedin.com/in/nitin-shinde-854622301)
 
 ## ⭐ Acknowledgements
 
