@@ -1,159 +1,163 @@
-# 🚀 AWS Blue-Green Deployment
+# 🚀 AWS Blue-Green Deployment Project
 
-### A Cloud Deployment Project Using AWS EC2, Application Load Balancer & Target Groups
+### Cloud Deployment Project Using AWS EC2, Application Load Balancer and Target Groups
 
 ![AWS](https://img.shields.io/badge/Cloud-AWS-orange)
 ![EC2](https://img.shields.io/badge/Compute-EC2-yellow)
-![Load Balancer](https://img.shields.io/badge/Networking-Application%20Load%20Balancer-blue)
+![ALB](https://img.shields.io/badge/Networking-Application_Load_Balancer-blue)
 ![Deployment](https://img.shields.io/badge/Strategy-Blue--Green-brightgreen)
-![Status](https://img.shields.io/badge/Status-Hands--On%20Project-success)
 
 ## 📌 Project Overview
 
-This project demonstrates the implementation of a **Blue-Green Deployment architecture on Amazon Web Services (AWS)**.
+This project demonstrates the implementation of a Blue-Green Deployment architecture on Amazon Web Services (AWS).
 
-Blue-Green Deployment is a release strategy that uses two separate application environments: Blue (current environment) and Green (new environment). Traffic can be switched between these environments to support controlled releases and reduce deployment downtime.
+Blue-Green Deployment is a deployment strategy that uses two separate environments:
 
-The project uses Amazon EC2 instances, an Application Load Balancer (ALB), and separate Target Groups to explore traffic routing, health checks, and deployment management.
+- **Blue Environment:** Current application environment.
+- **Green Environment:** New application environment.
+
+The project uses Amazon EC2 instances, Application Load Balancer (ALB), and separate Target Groups to manage application traffic and explore controlled deployments with minimal downtime.
 
 ## 🎯 Project Objectives
 
-* Understand the Blue-Green Deployment strategy.
-* Deploy application environments using Amazon EC2.
-* Configure an Application Load Balancer.
-* Create and configure separate Target Groups.
-* Understand target health checks and traffic routing.
-* Configure Security Groups for controlled network access.
-* Explore how traffic switching can support safer application releases.
+- Understand Blue-Green Deployment.
+- Launch and configure Amazon EC2 instances.
+- Configure an Application Load Balancer.
+- Create separate Target Groups.
+- Configure health checks.
+- Configure Security Groups.
+- Understand application traffic switching.
 
 ## 🏗️ Architecture
 
-The project follows this high-level architecture:
-
 ```text
-                  Users / Clients
-                         |
-                         v
-              Application Load Balancer
-                         |
-                Listener / Routing Rules
-                         |
-                 +-------+-------+
-                 |               |
-                 v               v
-          Blue Target Group  Green Target Group
-                 |               |
-                 v               v
-            Blue EC2         Green EC2
-          (Environment A)  (Environment B)
+                 Users / Clients
+                       |
+                       v
+             Application Load Balancer
+                       |
+                       v
+                Listener Rules
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+        Blue Target Group  Green Target Group
+              |                 |
+              v                 v
+           Blue EC2           Green EC2
+        (Environment A)    (Environment B)
 ```
 
-**Traffic Flow:** Users access the application through the Application Load Balancer. The listener forwards requests to the configured target group, which routes traffic to registered and healthy EC2 instances.
-
-The active target group can be changed as part of a controlled deployment process.
-
-> Note: This diagram represents the conceptual architecture. The exact listener rules, target group configuration, and traffic-switching method depend on the deployed setup.
+**Traffic Flow:** Users access the application through the Application Load Balancer. The ALB forwards requests to the configured Target Group, which routes traffic to healthy EC2 instances.
 
 ## 🛠️ AWS Services Used
 
-| Service                   | Purpose                                                             |
-| ------------------------- | ------------------------------------------------------------------- |
-| Amazon EC2                | Hosts the application environments                                  |
-| Application Load Balancer | Receives HTTP requests and routes traffic                           |
-| Target Groups             | Group registered application instances                              |
-| Security Groups           | Control inbound and outbound traffic                                |
-| Amazon VPC                | Provides the network environment                                    |
-| EC2 Health Checks         | Help verify application instance health through target group checks |
+| AWS Service | Purpose |
+|---|---|
+| Amazon EC2 | Hosts application environments |
+| Application Load Balancer | Distributes incoming requests |
+| Target Groups | Manage registered EC2 instances |
+| Amazon VPC | Provides networking |
+| Security Groups | Control network access |
+| Health Checks | Monitor target health |
 
-## 🔄 How Blue-Green Deployment Works
+## 🔄 Implementation Steps
 
-### 1. Blue Environment
+### 1. Create VPC
 
-The Blue environment represents the current application environment.
+- Create AWS VPC.
+- Configure public subnets.
+- Create and attach Internet Gateway.
+- Configure Route Table.
 
-* Launch and configure the EC2 instance.
-* Deploy the application.
-* Register the instance with the Blue Target Group.
-* Verify application availability.
+### 2. Create Blue Environment
 
-### 2. Green Environment
+- Launch Blue EC2 instance.
+- Configure Security Group.
+- Deploy the application.
+- Register EC2 with Blue Target Group.
 
-The Green environment represents the new application environment.
+### 3. Create Green Environment
 
-* Launch and configure another EC2 instance.
-* Deploy the new application version.
-* Register the instance with the Green Target Group.
-* Verify that the application is working correctly.
+- Launch Green EC2 instance.
+- Configure Security Group.
+- Deploy the new application version.
+- Register EC2 with Green Target Group.
 
-### 3. Application Load Balancer
+### 4. Configure Application Load Balancer
 
-Configure an Application Load Balancer to receive incoming requests.
+- Create Application Load Balancer.
+- Configure listener.
+- Create separate Target Groups.
+- Configure forwarding rules.
+- Verify target health.
 
-* Create a listener.
-* Configure the appropriate forwarding action.
-* Associate the required target groups.
-* Verify target health and application connectivity.
+### 5. Traffic Switching
 
-### 4. Traffic Switching
+- Configure traffic routing between Blue and Green environments.
+- Verify the destination environment.
+- Test application availability through ALB DNS.
 
-Switch traffic to the intended environment using the configured listener action or routing rules.
+### 6. Testing and Validation
 
-Before switching traffic, verify that the destination environment is healthy and the application is accessible.
-
-### 5. Validation
-
-After switching traffic:
-
-* Open the application using the load balancer DNS name.
-* Verify that requests reach the intended environment.
-* Check target group health.
-* Confirm that the application responds correctly.
+- Check EC2 instance status.
+- Verify Target Group health.
+- Open the application using ALB DNS.
+- Confirm application connectivity.
 
 ## 📸 Project Screenshots
 
-Screenshots are available in the [`screenshot/`](screenshot/) directory.
+All project screenshots are available in the `Screenshot/` directory.
 
-### EC2 Instances
+### 1. EC2 Instances
 
-![EC2 Instances](screenshot/ec2-instances.png.png)
+![EC2 Instances](Screenshot/ec2-instances.png.png)
 
-### Application Load Balancer
+### 2. Application Load Balancer
 
-![Application Load Balancer](screenshot/load-balancer.png.png)
+![Application Load Balancer](Screenshot/load-balancer.png.png)
 
-### Target Groups
+### 3. Target Groups
 
-![Target Groups](screenshot/target-group.png.png)
+![Target Groups](Screenshot/target-group.png.png)
 
-> Make sure the screenshot filenames match the actual files in the `screenshot/` directory. Update these paths if your filenames are different.
+### 4. Deployment Test
+
+![Deployment Test](Screenshot/deployment-test.png.png)
+
+### 5. Deployment Test 2
+
+![Deployment Test 2](Screenshot/deployment-test2.png.png)
 
 ## 🔐 Security Considerations
 
-* Allow only the network traffic required by the application.
-* Restrict SSH access to trusted IP addresses.
-* Configure appropriate Security Group rules for the load balancer and EC2 instances.
-* Never commit AWS access keys, private keys, passwords, or other secrets to GitHub.
-* Review AWS resources and delete unused resources after testing to avoid unnecessary charges.
+- Allow only required network traffic.
+- Restrict SSH access to trusted IP addresses.
+- Configure appropriate Security Group rules.
+- Never upload AWS access keys or private keys to GitHub.
+- Delete unused AWS resources after testing to avoid unnecessary charges.
 
 ## 📚 Key Learnings
 
-Through this project, I gained practical exposure to:
+Through this project, I gained practical knowledge of:
 
-* AWS EC2 instance configuration.
-* Application Load Balancer setup.
-* Target Group configuration and health checks.
-* AWS networking and Security Groups.
-* Application traffic routing.
-* Blue-Green Deployment concepts.
-* Troubleshooting cloud deployment connectivity.
+- AWS EC2 configuration.
+- Application Load Balancer.
+- Target Group configuration.
+- AWS VPC and networking.
+- Security Group management.
+- Application traffic routing.
+- Blue-Green Deployment concepts.
+- Cloud troubleshooting.
 
 ## 🚀 Future Improvements
 
-* Automate application deployments using Jenkins.
-* Build a CI/CD pipeline for controlled releases.
-* Use Infrastructure as Code with Terraform.
-* Add application monitoring and alerting.
-* Implement automated validation and rollback workflows.
+- Automate deployments using Jenkins.
+- Implement CI/CD pipelines.
+- Use Terraform for Infrastructure as Code.
+- Add CloudWatch monitoring.
+- Implement automated rollback.
 
 ## 👨‍💻 Author
 
@@ -161,11 +165,11 @@ Through this project, I gained practical exposure to:
 
 Computer Engineering Graduate | Aspiring DevOps & Cloud Engineer
 
-* GitHub: [nitinshindepatil8208-spec](https://github.com/nitinshindepatil8208-spec)
-* LinkedIn: [Connect on LinkedIn](www.linkedin.com/in/nitin-shinde-854622301)
+- GitHub: [nitinshindepatil8208-spec](https://github.com/nitinshindepatil8208-spec)
+- LinkedIn: [Connect on LinkedIn](https://www.linkedin.com/in/nitin-shinde-854622301/)
 
 ## ⭐ Acknowledgements
 
-This project was built as part of my hands-on learning journey in AWS Cloud Computing and DevOps Engineering.
+This project was developed as part of my hands-on learning journey in AWS Cloud Computing and DevOps Engineering.
 
-If you find this project useful, feel free to explore the repository and share your feedback!
+Thank you for visiting my project repository!
